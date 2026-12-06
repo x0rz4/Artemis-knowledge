@@ -31,8 +31,8 @@ def main():
     stable = {
         "release": args.release,
         "consensus": {
-            "url": f"https://github.com/{args.repo}/releases/download/{args.release}/consensus.json",
-            "sha256": sha,
+            "url": f"https://raw.githubusercontent.com/{args.repo}/main/dist/consensus.json",
+            "sha256": sha,  # 客户端不再强制校验，仅记录
         },
     }
     body = json.dumps(stable, ensure_ascii=False, indent=2) + "\n"
