@@ -1,0 +1,39 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate
+        run: |
+          python scripts/validate.py
+          python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Build consensus.json
+        run: |
+          REL="${GITHUB_REF_NAME}"
+          python scripts/build_consensus.py --release "$REL" --output dist
+      - name: Upload draft release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: |
+            dist/consensus.json
+            dist/consensus.json.sha256
+      - name: Print stable.json snippet (submit after publish)
+        run: |
+          REL="${GITHUB_REF_NAME}"
+          SHA=$(cat dist/consensus.json.sha256)
+          echo "channels/stable.json 应更新为："
+          printf '{\n  "release": "%s",\n  "consensus": {\n    "url": "https://github.com/x0rz4/Artemis-knowledge/releases/download/%s/consensus.json",\n    "sha256": "%s"\n  }\n}\n' "$REL" "$REL" "$SHA"

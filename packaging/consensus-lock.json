@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "note": "发布快照：items 为发布进 consensus.json 的条目 id 列表；build 时按 entries/ 计算内容摘要。",
+  "items": [
+    "nmap-top-ports-first"
+  ]
+}

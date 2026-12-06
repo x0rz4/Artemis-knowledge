@@ -1,0 +1,7 @@
+{
+  "release": "v1.0.0",
+  "consensus": {
+    "url": "https://github.com/x0rz4/Artemis-knowledge/releases/download/v1.0.0/consensus.json",
+    "sha256": ""
+  }
+}
