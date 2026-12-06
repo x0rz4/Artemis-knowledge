@@ -1,7 +1,6 @@
 {
   "release": "v1.0.0",
   "consensus": {
-    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-knowledge/main/dist/consensus.json",
-    "sha256": ""
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-knowledge/main/consensus.json"
   }
 }
